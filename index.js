@@ -820,12 +820,13 @@ export function apply(ctx) {
 
   ctx.inject(['webServer'], (scope) => {
     scope.effect(
-      () => scope.webServer.register({ kind: 'exact', path: ROUTE, handler: createRouteHandler(store, log) }),
+      () => scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE, handler: createRouteHandler(store, log) }),
       'session-boxes: browser route',
     )
     scope.effect(
       () => scope.webServer.register({
         kind: 'exact',
+        auth: 'anonymous', auth: 'anonymous',
         path: HEALTH_ROUTE,
         handler: createHealthHandler(() => toolRegistered),
       }),

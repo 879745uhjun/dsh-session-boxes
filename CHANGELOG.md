@@ -1,3 +1,7 @@
+## 0.8.2 — 2026-12-15
+
+- 兼容 DSH 0.3.0-rc.2（最新版）：`engines.dsh` 放宽到 `>=0.2.2-rc.1 <0.4.0`。
+- DSH 0.3.0 起 WebServer 路由默认要求认证：`webServer.register` 显式声明 `auth: 'anonymous'`，保持原有的本机同源访问方式（路由内部原有的同源/方法检查不变）。
 # Changelog
 
 ## 0.8.1
